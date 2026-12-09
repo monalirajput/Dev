@@ -1,15 +1,61 @@
+terraform{
+  backend "s3" {
+     bucket = "terraform-state-monali"
+     key    = "terraform.tfstate"
+     region = "us-east-1"
+    }
+}    
 provider "aws" {
     region = "us-east-1"
 }
-resources "aws_instance" "myec2" {
-    ami = "ami-03131b864b200af53"
-    instance_type = "t3.micro"
-    key_name = "terra-key"
-    vpc_security_groups_ids = ["sg-0ac4eb4f2faf2a0fe"]
-    tags = {
-      Name = "myec2instance"
+resource "aws_instance" "myec2" {
+    ami        = "var.ami"
+    instance_type = "var.type"
+    key_name = "var.key_name"
+    vpc_security_groups_ids = var.vpc_security_group_ids
+    tags = var.tags 
+    
+}
+
+output "instance_id" {
+   value = aws_instance.myec2.instance_id
+   description = "The ID of the created EC2 instance"
+}
+
+output "instance_public_ip" {
+   value = aws_instance.myec2.instance_public_ip
+   description = "The public ip adreess of the created insatnce"
+}   
+
+variable "type" {
+   type = string
+   default = "t3.micro"
+}
+
+variable "region" {
+   type = string
+   default = "us-east-1"
+}
+
+variable "key_name" {
+   type = string
+   default = "tarra-key"
+}
+
+variable "ami" {
+   type = string
+   default = "ami-0f3cf53976cd62294"
+}
+
+variable "vpc_security_group_ids" {
+   type = string
+   default = ["sg-0ac4eb4f2faf2a0fe"]
+}
+
+variable "tags" {
+   default = {
+     Name = "myec2instance"
       name = "Monali"
       department = "AIDS"
       project = "AWS"
-    }
 }
