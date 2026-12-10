@@ -42,7 +42,7 @@ variable "region" {
 
 variable "key_name" {
   type    = string
-  default = "tarra-key"
+  default = "terra-key"
 }
 
 variable "ami" {
